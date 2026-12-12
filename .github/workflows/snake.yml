@@ -1,0 +1,37 @@
+# 放到 LiYH2008/LiYH2008 仓库的 .github/workflows/snake.yml
+name: generate snake animation
+
+on:
+  # 每 24 小时自动跑一次，保持蛇图与最新贡献同步
+  schedule:
+    - cron: "0 */24 * * *"
+  # 允许在 Actions 页面手动点 Run workflow
+  workflow_dispatch:
+  # 每次推送到 main 也跑一次
+  push:
+    branches:
+      - main
+
+jobs:
+  generate:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: 生成浅色/深色两版贪吃蛇 SVG
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/github-contribution-grid-snake.svg
+            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
+
+      - name: 推送到 output 分支
+        uses: crazy-max/ghaction-github-pages@v3.1.0
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
