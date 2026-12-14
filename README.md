@@ -1,5 +1,7 @@
 # 嗨，我是小浩（LiYH） 👋
 
+![Profile Views](https://komarev.com/ghpvc/?username=LiYH2008&color=brightgreen&style=flat-square) ![Commits this year](https://raw.githubusercontent.com/LiYH2008/LiYH2008/main/badges/commits-year.svg)
+
 > "Stay hungry, stay foolish."
 > — *Steve Jobs*
 
